@@ -1,0 +1,53 @@
+{% extends 'users/user_base.html' %}
+{% block title %}Email Classification & Assistant - Cyri{% endblock %}
+{% block content %}
+
+<section class="fade-in">
+    <h2 class="text-2xl font-bold text-white mb-6">📧 Email Classification (Phishing or Legitimate)</h2>
+
+    <!-- Email Analysis Form -->
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        <textarea name="email" rows="7" placeholder="Paste your email content here..."
+            class="w-full p-4 rounded-lg bg-gray-800 text-gray-200 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ request.POST.email }}</textarea>
+        
+        <button type="submit"
+            class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow transition">
+            🔍 Analyze Email
+        </button>
+    </form>
+
+    <!-- Result Section -->
+    {% if result %}
+    <div class="mt-6 bg-gray-800 p-6 rounded-xl shadow-lg">
+        <h3 class="text-xl font-semibold text-green-400 mb-2">🧾 Result</h3>
+        <pre class="text-gray-200 whitespace-pre-wrap">{{ result }}</pre>
+    </div>
+    {% endif %}
+
+    <!-- Chat Assistant Section -->
+    {% if chat_enabled %}
+    <div class="mt-8 bg-gray-800 p-6 rounded-xl shadow-lg">
+        <h3 class="text-xl font-semibold text-purple-400 mb-4">💬 Ask Cyri AI Assistant</h3>
+        
+        <form method="POST" action="{% url 'chat' %}" class="flex space-x-3">
+            {% csrf_token %}
+            <input type="text" name="question" placeholder="Ask a question..."
+                class="flex-1 px-4 py-2 rounded-lg bg-gray-700 text-gray-200 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500">
+            
+            <button type="submit"
+                class="px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow transition">
+                🤖 Ask
+            </button>
+        </form>
+
+        {% if chat_response %}
+        <div class="mt-4">
+            <p class="text-gray-300"><strong class="text-purple-400">AI:</strong> {{ chat_response }}</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

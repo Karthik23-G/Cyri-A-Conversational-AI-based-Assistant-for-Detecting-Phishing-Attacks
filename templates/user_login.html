@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}User Login - Cyri{% endblock %}
+{% block content %}
+
+<section class="max-w-md mx-auto bg-gray-800 p-8 rounded-2xl shadow-lg fade-in">
+    <h2 class="text-3xl font-bold text-center text-white mb-6">🔐 User Login</h2>
+
+    {% if msg %}
+      <p class="text-red-400 text-center mb-4 font-semibold">{{ msg }}</p>
+    {% endif %}
+
+    <form method="post" class="space-y-5">
+        {% csrf_token %}
+
+        <div>
+            <label class="block text-gray-300 mb-1">Username</label>
+            <input type="text" name="name" required 
+                   class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white border border-gray-600 
+                          focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+            <label class="block text-gray-300 mb-1">Password</label>
+            <input type="password" name="password" required 
+                   class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white border border-gray-600 
+                          focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <button type="submit" 
+                class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-lg transition duration-300 shadow-lg">
+            Login 🚀
+        </button>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'forgot_password' %}" class="text-blue-400 hover:underline">
+                Forgot Password?
+            </a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

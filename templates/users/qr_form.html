@@ -1,0 +1,39 @@
+{% extends 'users/user_base.html' %}
+{% block title %}QR Code Detection - Cyri{% endblock %}
+{% block content %}
+
+<div class="flex justify-center items-center min-h-[80vh] fade-in">
+  <div class="bg-gray-800/80 backdrop-blur-md p-8 rounded-2xl shadow-xl w-full max-w-xl">
+    
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h2 class="text-3xl font-bold text-white">📸 QR Code Classifier</h2>
+      <p class="text-sm text-gray-400">AI-powered detection of malicious QR codes</p>
+    </div>
+
+    <!-- Upload Form -->
+    <form method="POST" enctype="multipart/form-data" class="space-y-5">
+      {% csrf_token %}
+
+      <div>
+        <label class="block mb-2 font-semibold text-gray-200">Upload QR Code Image:</label>
+        <input type="file" name="qr_image" accept="image/*" required
+               class="w-full text-gray-300 file:mr-4 file:py-2 file:px-4
+                      file:rounded-lg file:border-0
+                      file:text-sm file:font-semibold
+                      file:bg-teal-600 file:text-white
+                      hover:file:bg-teal-700 cursor-pointer
+                      bg-gray-700 border border-gray-600 rounded-lg p-2">
+      </div>
+
+      <div class="text-center">
+        <button type="submit"
+          class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2 rounded-lg font-semibold shadow-md transition">
+          🚀 Scan & Classify
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

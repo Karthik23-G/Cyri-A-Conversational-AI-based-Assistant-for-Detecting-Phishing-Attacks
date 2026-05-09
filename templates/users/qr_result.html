@@ -1,0 +1,45 @@
+{% extends 'users/user_base.html' %}
+{% block title %}QR Code Scan Result{% endblock %}
+{% block content %}
+
+<div class="flex justify-center items-center min-h-[80vh] fade-in bg-cover bg-center" 
+     style="background-image: url('https://images.unsplash.com/photo-1607871142344-c3c679e0c9d3?auto=format&fit=crop&w=1950&q=80');">
+
+  <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-xl w-full max-w-xl text-white text-center">
+    
+    <!-- Icon -->
+    <img src="https://cdn-icons-png.flaticon.com/512/2910/2910791.png" 
+         alt="QR Result" 
+         class="w-20 h-20 mx-auto mb-4">
+
+    <!-- Title -->
+    <h2 class="text-3xl font-bold mb-4">✅ QR Code Scan Result</h2>
+
+    <!-- QR Content -->
+    <p class="text-lg mb-3">
+      <strong>🔗 URL:</strong> 
+      <span class="text-yellow-300 break-words">{{ qr_data }}</span>
+    </p>
+
+    <!-- Classification -->
+    <p class="text-lg mb-6">
+      <strong>🔎 Classification:</strong> 
+      <span class="
+        {% if classification == 'Safe' %} text-green-400 
+        {% elif classification == 'Suspicious' %} text-yellow-400 
+        {% else %} text-red-400 
+        {% endif %}
+      ">
+        {{ classification }}
+      </span>
+    </p>
+
+    <!-- Rescan Button -->
+    <a href="{% url 'qr_scan' %}" 
+       class="inline-block bg-teal-600 hover:bg-teal-700 text-white px-6 py-2 rounded-lg font-semibold shadow-md transition">
+      🔁 Scan Another
+    </a>
+  </div>
+</div>
+
+{% endblock %}

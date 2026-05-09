@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Home - Cyri Assistant{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="text-center py-12 fade-in">
+    <h2 class="text-4xl font-bold text-white mb-6">
+        👋 Welcome to Cyri
+    </h2>
+    <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+        Cyri is your conversational AI-based assistant, designed to help you detect and respond 
+        to phishing attacks in real-time. Interact with Cyri, learn cybersecurity best practices, 
+        and protect yourself from digital threats.
+    </p>
+
+</section>
+
+<!-- Features Section -->
+<section class="grid md:grid-cols-3 gap-8 mt-12 container mx-auto fade-in">
+    <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+        <i class="fas fa-shield-alt text-blue-400 text-4xl mb-4"></i>
+        <h3 class="text-xl font-semibold text-white">Phishing Detection</h3>
+        <p class="text-gray-400 mt-2">
+            Identify suspicious emails, links, and websites with Cyri’s AI-powered insights.
+        </p>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+        <i class="fas fa-comments text-green-400 text-4xl mb-4"></i>
+        <h3 class="text-xl font-semibold text-white">Conversational Support</h3>
+        <p class="text-gray-400 mt-2">
+            Chat with Cyri in real-time and get step-by-step guidance on phishing threats.
+        </p>
+    </div>
+
+    <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+        <i class="fas fa-user-graduate text-purple-400 text-4xl mb-4"></i>
+        <h3 class="text-xl font-semibold text-white">User Training</h3>
+        <p class="text-gray-400 mt-2">
+            Learn how to spot phishing techniques and strengthen your cybersecurity awareness.
+        </p>
+    </div>
+</section>
+
+{% endblock %}

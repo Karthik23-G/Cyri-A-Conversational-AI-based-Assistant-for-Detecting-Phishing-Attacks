@@ -1,0 +1,94 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cyri - AI Assistant for Phishing Detection{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+            transform: perspective(1px) translateZ(0);
+        }
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            background-color: #3b82f6;
+        }
+        .nav-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateX(-20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-blue-900 to-indigo-950 p-8 shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-center text-white animate-pulse">
+            🔒 Conversational AI for Phishing Defense
+        </h1>
+        <p class="text-lg md:text-xl text-center mt-4 text-blue-200 slide-in">
+            Assisting Humans in Detecting & Responding to Phishing Attacks
+        </p>
+    </header>
+
+    <!-- Navigation Section -->
+    <nav class="flex flex-wrap justify-center gap-4 p-6">
+        <a href="/" class="nav-button bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center space-x-2">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="{% url 'register' %}" class="nav-button bg-green-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center space-x-2">
+            <i class="fas fa-robot"></i>
+            <span>User Register</span>
+        </a>
+        <a href="{% url 'user_login' %}" class="nav-button bg-purple-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center space-x-2">
+            <i class="fas fa-user"></i>
+            <span>User Login</span>
+        </a>
+        <a href="{% url 'admin_login' %}" class="nav-button bg-red-600 text-white font-semibold py-3 px-6 rounded-lg flex items-center space-x-2">
+            <i class="fas fa-user-shield"></i>
+            <span>Admin Access</span>
+        </a>
+    </nav>
+
+
+
+    <!-- Main Content Section -->
+    <main class="flex-grow container mx-auto p-6 fade-in">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-900 text-center text-gray-400 py-6">
+        <p>© 2025 Cyri AI Assistant. All rights reserved.</p>
+        <p class="mt-2">Empowering Humans with AI Against Phishing</p>
+    </footer>
+</body>
+</html>
